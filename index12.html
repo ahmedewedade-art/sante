@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استطلاع رأي: الطب الحديث مقابل الطب التقليدي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: #f3f7f6;
+            color: #2c3e50;
+            line-height: 1.8;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border-top: 8px solid #008080;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #008080, #20b2aa);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .signature {
+            margin-top: 15px;
+            font-size: 13px;
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .instructions {
+            padding: 25px 30px;
+            background-color: #f9fbfb;
+            border-bottom: 1px solid #eef2f2;
+            font-size: 13.5px;
+            color: #555;
+        }
+
+        form {
+            padding: 30px;
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .question-block:last-child {
+            border-bottom: none;
+        }
+
+        .question-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #004d4d;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .question-title span {
+            color: #e53e3e;
+            margin-right: 4px;
+        }
+
+        /* Styling Options */
+        .options-list {
+            list-style: none;
+        }
+
+        .option-item {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #edf2f7;
+        }
+
+        .option-item:hover {
+            background: #f0f7f7;
+            border-color: #20b2aa;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-left: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: #008080;
+            cursor: pointer;
+        }
+
+        .option-label {
+            cursor: pointer;
+            font-size: 14.5px;
+            flex-grow: 1;
+            user-select: none;
+        }
+
+        /* Text inputs */
+        textarea, input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            background: #f8fafc;
+        }
+
+        textarea:focus, input[type="text"]:focus, input[type="email"]:focus {
+            border-color: #008080;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Grid Scale */
+        .scale-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #edf2f7;
+            margin-top: 10px;
+        }
+
+        .scale-label {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .scale-options {
+            display: flex;
+            gap: 15px;
+        }
+
+        .scale-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .scale-item span {
+            font-size: 12px;
+            color: #475569;
+        }
+
+        /* Button */
+        .submit-btn {
+            background: #008080;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 128, 128, 0.2);
+        }
+
+        .submit-btn:hover {
+            background: #006666;
+        }
+
+        .submit-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Status Messages */
+        .status-msg {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .status-success {
+            background-color: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            display: block;
+        }
+
+        .status-error {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            body { padding: 10px 5px; }
+            .header { padding: 30px 15px; }
+            form { padding: 15px; }
+            .scale-container { flex-direction: column; gap: 10px; }
+            .scale-options { width: 100%; justify-content: space-around; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>استطلاع رأي عميق: الطب الحديث والطب التقليدي</h1>
+            <p>دراسة تحليلية ونقدية حول فلسفة الشفاء، الفعالية العلمية، والموروث الثقافي</p>
+            <div class="signature">بإشراف الباحث: Ahmed Med Abdellahi Wedad</div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <strong>مرحباً بك،</strong> يهدف هذا الاستطلاع إلى رصد التصورات العميقة والتوجهات الفكرية للمجتمع تجاه مقارنة "الطب الحديث المبني على الدليل" و"الطب التقليدي/الشعبي". إجاباتك تساهم بشكل مباشر في إثراء مادة بحثية متكاملة. علماً أن جميع البيانات تُعامل بسرية تامة وتُستخدم لأغراض التحليل الإحصائي فقط.
+        </div>
+
+        <!-- Form -->
+        <form id="surveyForm">
+            
+            <!-- معلومات أساسية -->
+            <div class="question-block">
+                <label class="question-title" for="fullName">الاسم الكريم (اختياري)</label>
+                <input type="text" id="fullName" name="fullName" placeholder="أدخل اسمك هنا...">
+            </div>
+
+            <div class="question-block">
+                <label class="question-title" for="email">البريد الإلكتروني (اختياري - لتلقي نتائج الدراسة لاحقاً)</label>
+                <input type="email" id="email" name="email" placeholder="example@domain.com" style="text-align: left; dir: ltr;">
+            </div>
+
+            <!-- السؤال الأول -->
+            <div class="question-block">
+                <span class="question-title">1. أيهما يمثل لك المفهوم الجوهري لـ "الشفاء التام"؟ <span>*</span></span>
+                <ul class="options-list">
+                    <li class="option-item">
+                        <input type="radio" id="q1_opt1" name="healing_concept" value="الطب الحديث: القضاء على مسبب المرض العضوي وعلاج الأعراض بيولوجياً" required>
+                        <label class="option-label" for="q1_opt1">الطب الحديث: القضاء على مسبب المرض العضوي وعلاج الأعراض بيولوجياً عبر مناهج مخبرية ودقيقة.</label>
+                    </li>
+                    <li class="option-item">
+                        <input type="radio" id="q1_opt2" name="healing_concept" value="الطب التقليدي: إعادة التوازن الطبيعي والنفسي للجسم ككتلة واحدة مترابطة">
+                        <label class="option-label" for="q1_opt2">الطب التقليدي: إعادة التوازن الطبيعي والنفسي للجسم ككتلة واحدة مترابطة، مع التركيز على نمط الحياة والروح.</label>
+                    </li>
+                    <li class="option-item">
+                        <input type="radio" id="q1_opt3" name="healing_concept" value="مزيج متكامل بين الاثنين">
+                        <label class="option-label" for="q1_opt3">مزيج متكامل: التداوي العضوي بالطب الحديث، والوقاية والتعزيز بالطب التقليدي.</label>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- السؤال الثاني -->
+            <div class="question-block">
+                <span class="question-title">2. في حال تعرُّضك لوعكة صحية، ما هو خط دفاعك الأول الذي تلجأ إليه بشكل غريزي؟ <span>*</span></span>
+                <ul class="options-list">
+                    <li class="option-item">
+                        <input type="radio" id="q2_opt1" name="first_line_defense" value="استشارة طبيب مختص فوراً في عيادة أو مستشفى" required>
+                        <label class="option-label" for="q2_opt1">استشارة طبيب مختص فوراً في عيادة أو مستشفى.</label>
+                    </li>
+                    <li class="option-item">
+                        <input type="radio" id="q2_opt2" name="first_line_defense" value="تجربة الوصفات الطبيعية، الأعشاب، أو الموروثات العائلية أولاً">
+                        <label class="option-label" for="q2_opt2">تجربة الوصفات الطبيعية، الأعشاب، أو الموروثات العائلية أولاً.</label>
+                    </li>
+                    <li class="option-item">
+                        <input type="radio" id="q2_opt3" name="first_line_defense" value="يعتمد الأمر تماماً على طبيعة وحدة الأعراض">
+                        <label class="option-label" for="q2_opt3">يعتمد الأمر تماماً على طبيعة وحدّة الأعراض (بسيطة أم حادة).</label>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- السؤال الثالث -->
+            <div class="question-block">
+                <span class="question-title">3. ما هو الجانب الأكثر إثارة للقلق لديك عند التعامل مع "الطب الحديث"؟ <span>*</span></span>
+                <ul class="options-list">
+                    <li class="option-item">
+                        <input type="radio" id="q3_opt1" name="modern_medicine_concern" value="الآثار الجانبية للمركبات الكيميائية والأدوية" required>
+                        <label class="option-label" for="q3_opt1">الآثار الجانبية الكيميائية والاعتماد طويل الأمد على العقاقير.</label>
+                    </li>
+                    <li class="option-item">
+                        <input type="radio" id="q3_opt2" name="modern_medicine_concern" value="التكلفة المادية العالية وغياب البُعد الإنساني وتحوله لتجارة">
+                        <label class="option-label" for="q3_opt2">التكلفة المادية المرتفعة، وشعور أن الطب أصبح "تجارة" تفتقر للبُعد الإنساني الدافئ.</label>
+                    </li>
+                    <li class="option-item">
+                        <input type="radio" id="q3_opt3" name="modern_medicine_concern" value="التركيز على العَرَض وليس على منشأ المرض الأصلي">
+                        <label class="option-label" for="q3_opt3">التركيز المفرط على علاج العَرَض الموضعي وإغفال الجذور النفسية والبيئية للمريض.</label>
+                    </li>
+                    <li class="option-item">
+                        <input type="radio" id="q3_opt4" name="modern_medicine_concern" value="لا يوجد لدي أي قلق تجاه الطب الحديث">
+                        <label class="option-label" for="q3_opt4">لا يوجد لدي أي قلق، فهو مبني على دراسات علمية موثوقة.</label>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- السؤال الرابع -->
+            <div class="question-block">
+                <span class="question-title">4. ما هو مكامن الخطر الأكبر التي تراها في "الطب التقليدي"؟ <span>*</span></span>
+                <ul class="options-list">
+                    <li class="option-item">
+                        <input type="radio" id="q4_opt1" name="traditional_medicine_concern" value="غياب المعايير الدقيقة والجرعات المحددة علمياً" required>
+                        <label class="option-label" for="q4_opt1">غياب المعايير الدقيقة، وتفاوت الجرعات التي قد تؤدي للتسمم أو الفشل العضوي.</label>
+                    </li>
+                    <li class="option-item">
+                        <input type="radio" id="q4_opt2" name="traditional_medicine_concern" value="استغلال المعالجين الشعبيين لجهل وحاجة المرضى بدافع مادي">
+                        <label class="option-label" for="q4_opt2">دخول الدجالين والمشعوذين على الخط واستغلال حاجة المرضى بدوافع ربحية.</label>
+                    </li>
+                    <li class="option-item">
+                        <input type="radio" id="q4_opt3" name="traditional_medicine_concern" value="تأخير تشخيص الأمراض الخطيرة حتى فوات الأوان">
+                        <label class="option-label" for="q4_opt3">التسبب في تأخير تشخيص الأمراض المستعصية (كالسرطانات) حتى يفوت أوان علاجها الحقيقي.</label>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- السؤال الخامس - تقييم مقياسي -->
+            <div class="question-block">
+                <span class="question-title">5. برأيك، إلى أي مدى يمتلك الطب التقليدي المعتمد على الأعشاب والممارسات الموروثة أساساً علمياً حقيقياً لم يتم اكتشافه أو الاعتراف به كاملاً بعد؟ <span>*</span></span>
+                <div class="scale-container">
+                    <div class="scale-label">لا يمتلك أي أساس (مجرد وهم)</div>
+                    <div class="scale-options">
+                        <div class="scale-item">
+                            <input type="radio" name="scientific_basis_scale" value="1" required>
+                            <span>1</span>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" name="scientific_basis_scale" value="2">
+                            <span>2</span>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" name="scientific_basis_scale" value="3">
+                            <span>3</span>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" name="scientific_basis_scale" value="4">
+                            <span>4</span>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" name="scientific_basis_scale" value="5">
+                            <span>5</span>
+                        </div>
+                    </div>
+                    <div class="scale-label">يمتلك أساساً عميقاً جداً</div>
+                </div>
+            </div>
+
+            <!-- السؤال السادس - سؤال مفتوح عميق -->
+            <div class="question-block">
+                <label class="question-title" for="philosophical_opinion">6. سؤال عميق: كيف ترى مستقبل الرعاية الصحية؟ هل ترى أن الطب الحديث سينجح في إقصاء الطب التقليدي تماماً، أم أن العودة للطبيعة ضرورة حتمية لإنقاذ الإنسان المعاصر؟ شاركنا رؤيتك الفلسفية. <span>*</span></label>
+                <textarea id="philosophical_opinion" name="philosophical_opinion" placeholder="اكتب وجهة نظرك وتحليلك الشخصي هنا بعمق..." required></textarea>
+            </div>
+
+            <!-- زر الإرسال -->
+            <button type="submit" id="submitBtn" class="submit-btn">إرسال الإجابات الآن</button>
+            
+            <!-- رسائل الحالة -->
+            <div id="statusMessage" class="status-msg"></div>
+        </form>
+    </div>
+
+    <script>
+        // ضع رابط الـ Web App الخاص بـ Google Apps Script هنا ليتم الربط بـ Google Sheets تلقائياً
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbx3wxpKbHOzjDupvPOC70KF5_BUB-9Cn2SOalJWrgzp570shDj8dBGSo_WCxzFawqR85w/exec'; 
+        
+        const form = document.getElementById('surveyForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const statusMessage = document.getElementById('statusMessage');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            if(scriptURL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE' || scriptURL === '') {
+                alert('تنبيه: يرجى ربط نموذج Apps Script أولاً لكي يتم حفظ البيانات في Google Sheet بنجاح.');
+                showStatus('تمت محاكاة الإرسال بنجاح! لربط الحساب الفعلي، يرجى استبدال معرف السكريبت في كود JavaScript.', 'success');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'جاري إرسال إجابتك العميقة...';
+            showStatus('جاري معالجة البيانات وإرسالها إلى جدول البيانات...', 'info');
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = 'إرسال الإجابات الآن';
+                    showStatus('شكرًا لك! تم استقبال إجاباتك بنجاح وحفظها في Google Sheets.', 'success');
+                    form.reset();
+                })
+                .catch(error => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = 'إرسال الإجابات الآن';
+                    showStatus('عذراً، حدث خطأ أثناء إرسال البيانات. يرجى التحقق من الاتصال وإعادة المحاولة.', 'error');
+                    console.error('Error!', error.message);
+                });
+        });
+
+        function showStatus(text, type) {
+            statusMessage.innerText = text;
+            statusMessage.className = 'status-msg';
+            if (type === 'success') {
+                statusMessage.classList.add('status-success');
+            } else if (type === 'error') {
+                statusMessage.classList.add('status-error');
+            } else {
+                statusMessage.style.display = 'block';
+                statusMessage.style.backgroundColor = '#f1f5f9';
+                statusMessage.style.color = '#475569';
+                statusMessage.style.border = '1px solid #cbd5e1';
+            }
+        }
+    </script>
+</body>
+</html>
